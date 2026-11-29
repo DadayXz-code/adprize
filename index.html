@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>AdPrize</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#071f16;
+        --bg2:#0a2a1e;
+        --card:#0d3325;
+        --card2:#0f3d2b;
+        --line:#1c5240;
+        --ink:#eafaf1;
+        --muted:#9dc8b4;
+        --gold:#f2c14e;
+        --gold2:#d9a62e;
+        --green:#2fce7e;
+        --red:#ff7a7a;
+        --radius:14px;
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:15px;
+        line-height:1.5;
+        -webkit-font-smoothing:antialiased;
+      }
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      button{font-family:inherit;cursor:pointer}
+      input,select,textarea{
+        font-family:inherit;font-size:15px;color:var(--ink);
+        background:#08251a;border:1px solid var(--line);border-radius:10px;
+        padding:9px 12px;width:100%;
+      }
+      input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+      label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+      label:first-child{margin-top:0}
+      .wrap{max-width:520px;margin:0 auto;padding:16px 14px 108px}
+      .money{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+      .muted{color:var(--muted)}
+      .small{font-size:13px}
+      .gold{color:var(--gold)}
+      .red{color:var(--red)}
+      .green{color:var(--green)}
+
+      /* ---------- kartu saldo ---------- */
+      .balance-card{
+        background:linear-gradient(150deg,#0e4030 0%,#0a2f22 55%,#123f2a 100%);
+        border:1px solid #256b4d;border-radius:20px;padding:20px 18px 16px;
+        box-shadow:0 10px 28px rgba(0,0,0,.35);
+      }
+      .balance-card .halo{font-size:13px;color:var(--muted);font-weight:600}
+      .balance-card .halo b{color:var(--ink)}
+      .balance-label{margin-top:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+      .balance-value{font-size:38px;font-weight:700;line-height:1.15;color:#fff}
+      .balance-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+      .balance-stat{flex:1 1 140px;background:rgba(0,0,0,.22);border:1px solid rgba(242,193,78,.25);border-radius:12px;padding:9px 12px}
+      .balance-stat .k{font-size:11.5px;color:var(--muted);font-weight:600}
+      .balance-stat .v{font-size:17px;font-weight:700}
+
+      .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:14px}
+      .card h2{font-size:16px;margin:0 0 4px;font-weight:800}
+      .card h3{font-size:14.5px;margin:0 0 4px;font-weight:700}
+      .card p{margin:4px 0}
+      .secttl{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:22px 0 2px}
+
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;
+        border:none;border-radius:11px;padding:10px 16px;font-size:14.5px;font-weight:700;
+        background:var(--gold);color:#231a02;min-height:44px;text-decoration:none;
+      }
+      .btn:active{transform:translateY(1px)}
+      .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+      .btn.green{background:var(--green);color:#04240f}
+      .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+      .btn.red{background:#5a2323;color:#ffd7d7;border:1px solid #8a3a3a}
+      .btn.block{width:100%}
+      .btn.sm{min-height:38px;padding:7px 12px;font-size:13.5px;border-radius:9px}
+
+      .ad-grid{display:grid;gap:10px;margin-top:10px}
+      .ad-btn{
+        display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+        background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);
+      }
+      .ad-btn:disabled{opacity:.45}
+      .ad-ic{flex:0 0 40px;width:40px;height:40px;border-radius:10px;background:rgba(242,193,78,.14);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+      .ad-btn .t{font-weight:700;font-size:14.5px}
+      .ad-btn .r{margin-left:auto;font-weight:700;color:var(--gold);white-space:nowrap}
+
+      .streak-track{display:flex;gap:5px;margin:12px 0 4px;flex-wrap:wrap}
+      .streak-dot{flex:1 1 0;min-width:22px;text-align:center;padding:6px 2px;border-radius:8px;background:#08251a;border:1px solid var(--line);font-size:11px;color:var(--muted);font-weight:700}
+      .streak-dot.on{background:rgba(242,193,78,.18);border-color:var(--gold);color:var(--gold)}
+      .streak-dot.today{border-color:var(--green);color:var(--green)}
+
+      .task{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:10px;background:var(--card2)}
+      .task .tt{font-weight:700;font-size:15px}
+      .task .rw{color:var(--gold);font-weight:700;white-space:nowrap}
+      .task .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+      .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+      .pill.wait{color:var(--gold);border-color:var(--gold2)}
+      .pill.ok{color:var(--green);border-color:var(--green)}
+      .pill.no{color:var(--red);border-color:var(--red)}
+
+      table.lb{width:100%;border-collapse:collapse;margin-top:8px}
+      table.lb td,table.lb th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+      table.lb td.n,table.lb th.n{text-align:right}
+      tr.me td{background:rgba(242,193,78,.10);font-weight:700}
+      .rank{width:30px;height:30px;border-radius:50%;background:#08251a;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+      .rank.top{background:var(--gold);color:#231a02;border-color:var(--gold)}
+
+      .hist{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+      .hist:last-child{border-bottom:none}
+      .hist .amt{font-weight:700;white-space:nowrap}
+      .amt.plus{color:var(--green)} .amt.minus{color:var(--red)}
+
+      .refbox{background:#08251a;border:1px dashed var(--gold2);border-radius:12px;padding:12px 14px;word-break:break-all;font-size:13.5px;margin-top:8px}
+
+      .empty{padding:18px 10px;text-align:center;color:var(--muted);font-size:14px}
+      .notice{border:1px solid var(--gold2);background:rgba(242,193,78,.08);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px}
+      .blocked{border:1px solid var(--red);background:rgba(255,122,122,.08);border-radius:12px;padding:14px;margin-top:14px}
+
+      /* ---------- navigasi bawah ---------- */
+      nav.tabs{
+        position:fixed;left:0;right:0;bottom:0;z-index:40;
+        background:#06231a;border-top:1px solid var(--line);
+        padding-bottom:env(safe-area-inset-bottom);
+      }
+      nav.tabs .in{max-width:520px;margin:0 auto;display:flex}
+      nav.tabs button{
+        flex:1;background:none;border:none;color:var(--muted);
+        display:flex;flex-direction:column;align-items:center;gap:2px;
+        padding:8px 2px 7px;font-size:10.5px;font-weight:600;min-height:56px;
+      }
+      nav.tabs button svg{width:21px;height:21px}
+      nav.tabs button.on{color:var(--gold)}
+      .tabpage{display:none}
+      .tabpage.on{display:block}
+
+      /* ---------- modal pratinjau iklan ---------- */
+      .overlay{position:fixed;inset:0;background:rgba(2,12,8,.82);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+      .overlay.on{display:flex}
+      .adprev{background:#0d3325;border:1px solid var(--gold2);border-radius:18px;max-width:420px;width:100%;padding:26px 22px;text-align:center}
+      .adprev .tag{display:inline-block;background:var(--gold);color:#231a02;font-weight:800;font-size:12px;padding:3px 12px;border-radius:999px;letter-spacing:.05em}
+      .adprev .big{font-size:52px;margin:16px 0 4px}
+      .adprev .bar{height:6px;background:#08251a;border-radius:99px;overflow:hidden;margin-top:18px}
+      .adprev .bar i{display:block;height:100%;background:var(--gold);width:0%}
+
+      #toast{
+        position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:80;
+        background:#f2c14e;color:#231a02;font-weight:700;font-size:14px;
+        padding:11px 18px;border-radius:12px;max-width:88vw;text-align:center;
+        box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;
+      }
+      #toast.err{background:#ff7a7a;color:#2b0606}
+      .loading{padding:38px 16px;text-align:center;color:var(--muted)}
+      .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);margin:0 auto 12px;animation:sp 0.9s linear infinite}
+      @keyframes sp{to{transform:rotate(360deg)}}
+      @media (prefers-reduced-motion: reduce){.spin{animation:none}}
+      .admin-sec{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+      .admin-sec:first-of-type{border-top:none;margin-top:6px;padding-top:0}
+      .urow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+      .urow:last-child{border-bottom:none}
+      .urow .grow{flex:1 1 140px;min-width:120px}
+      .urow input[type="number"]{width:110px}
+      ul.help{margin:6px 0;padding-left:20px}
+      ul.help li{margin:5px 0}
+      .sponsor{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink)}
+      .sponsor .ad-ic{flex-basis:44px;width:44px;height:44px}
+    </style>
+  </head>
+  <body>
+    <div class="wrap" id="app">
+      <div class="loading" id="boot">
+        <div class="spin"></div>
+        Menghubungkan ke AdPrize…
+      </div>
+
+      <!-- ================= BERANDA ================= -->
+      <section class="tabpage" id="page-home">
+        <div class="balance-card">
+          <div class="halo">Halo, <b id="uName">Pengguna</b></div>
+          <div class="balance-label">Saldo kamu</div>
+          <div class="balance-value money" id="uBalance">$0.0000</div>
+          <div class="balance-row">
+            <div class="balance-stat"><div class="k">Total penghasilan</div><div class="v money" id="uTotal">$0.0000</div></div>
+            <div class="balance-stat"><div class="k">Iklan hari ini</div><div class="v"><span id="uAds">0</span><span class="muted" id="uAdsMax"> / 20</span></div></div>
+            <div class="balance-stat"><div class="k">Iklan bulan ini</div><div class="v"><span id="uAdsMonth">0</span></div></div>
+          </div>
+        </div>
+
+        <div id="blockedBox" class="blocked" style="display:none">
+          <b>Akun diblokir.</b> Akun kamu diblokir oleh admin sehingga tidak bisa menghasilkan atau menarik dolar. Hubungi pemilik lewat bot <a class="gold" href="https://t.me/AdPrizeBot" target="_blank" rel="noopener">@AdPrizeBot</a> bila ini keliru.
+        </div>
+
+        <div id="announceBox"></div>
+
+        <p class="secttl">Tonton iklan, dapat dolar</p>
+        <div class="card" style="margin-top:8px">
+          <div class="ad-grid" id="adGrid">
+            <button class="ad-btn earn" data-ad="interstitial">
+              <span class="ad-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></span>
+              <span class="t">Rewarded Interstitial</span>
+              <span class="r money" id="rwInterstitial">+$0.0006</span>
+            </button>
+            <button class="ad-btn earn" data-ad="popup">
+              <span class="ad-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M8 21h13V8"/></svg></span>
+              <span class="t">Rewarded Popup</span>
+              <span class="r money" id="rwPopup">+$0.0005</span>
+            </button>
+            <button class="ad-btn earn" data-ad="inapp">
+              <span class="ad-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
+              <span class="t">In-App Interstitial</span>
+              <span class="r money" id="rwInapp">+$0.0005</span>
+            </button>
+          </div>
+          <p class="small muted" id="adNote" style="margin-top:10px">Hadiah masuk otomatis setelah iklan selesai ditonton.</p>
+        </div>
+
+        <div class="card" id="checkinCard">
+          <h2>Check-in Harian</h2>
+          <p class="small muted">Masuk tiap hari tanpa putus — hadiah naik tiap 10 hari beruntun. Terlewat sehari, hitungan mulai lagi dari hari pertama.</p>
+          <div class="streak-track" id="streakTrack"></div>
+          <p style="margin-top:8px">Beruntun: <b id="streakNow">0 hari</b> · Hadiah hari ini: <b class="gold money" id="checkinReward">$0.0005</b></p>
+          <button class="btn green block earn" id="btnCheckin" style="margin-top:8px">Check-in Sekarang</button>
+        </div>
+
+        <div id="sponsorBox"></div>
+
+        <div class="card">
+          <h2>Undang Teman — Komisi 20%</h2>
+          <p class="small muted">Teman yang bergabung lewat tautanmu memberi kamu bonus gabung <b class="gold money" id="refBonusLbl">$0.0050</b>, plus komisi <b class="gold" id="refPctLbl">20%</b> dari setiap penghasilan tugasnya — otomatis, selamanya.</p>
+          <p class="small" style="margin-top:10px">Kode referral kamu: <b class="gold" id="refCode">—</b></p>
+          <div class="refbox" id="refLink">—</div>
+          <button class="btn block" id="btnCopyRef" style="margin-top:10px">Salin Tautan Undangan</button>
+          <p class="small muted" style="margin-top:8px">Teman yang kamu undang: <b id="refCount">0</b> orang</p>
+        </div>
+      </section>
+
+      <!-- ================= TUGAS ================= -->
+      <section class="tabpage" id="page-tasks">
+        <p class="secttl" style="margin-top:2px">Tugas berhadiah dolar</p>
+        <div id="taskList"><div class="empty">Memuat tugas…</div></div>
+
+        <p class="secttl">Program Kreator</p>
+        <div class="card" style="margin-top:8px">
+          <h3>Buat video promosi, dibayar dolar</h3>
+          <p class="small muted">Unggah video promosi AdPrize ke YouTube, TikTok, Instagram Reels, atau X, lalu kirim tautannya di sini. Admin meninjau setiap pengajuan — yang disetujui dibayar dolar (standar $0.25, bisa berubah sesuai penilaian admin).</p>
+          <label for="creatorUrl">Tautan video kamu</label>
+          <input id="creatorUrl" type="url" inputmode="url" placeholder="https://…" />
+          <button class="btn block earn" id="btnCreator" style="margin-top:12px">Kirim Pengajuan</button>
+          <div id="creatorList" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- ================= PERINGKAT ================= -->
+      <section class="tabpage" id="page-rank">
+        <p class="secttl" style="margin-top:2px">Peringkat bulanan</p>
+        <div class="card" style="margin-top:8px">
+          <h2 id="monthlyTitle">Giveaway Bulanan</h2>
+          <p class="small muted" id="monthlyPrizeInfo">Hadiah diumumkan admin.</p>
+          <p class="small muted">Peringkat berdasarkan jumlah iklan yang ditonton bulan ini. Reset tiap tanggal 1.</p>
+          <div id="monthlyRankList"><div class="empty">Memuat peringkat…</div></div>
+        </div>
+        <p class="secttl">Peringkat penghasilan terbanyak</p>
+        <div class="card" style="margin-top:8px">
+          <p class="small muted">10 pengguna Telegram dengan total penghasilan dolar terbanyak sepanjang waktu, langsung dari data aplikasi.</p>
+          <div id="rankList"><div class="empty">Memuat peringkat…</div></div>
+        </div>
+      </section>
+
+      <!-- ================= TARIK ================= -->
+      <section class="tabpage" id="page-withdraw">
+        <p class="secttl" style="margin-top:2px">Tarik dolar</p>
+        <div class="card" style="margin-top:8px">
+          <p>Saldo kamu: <b class="gold money" id="wdBalance">$0.0000</b></p>
+          <p class="small muted">Minimal penarikan <b class="money" id="wdMin">$1.0000</b>. Saldo dipotong saat permintaan dibuat. Penarikan dibayar manual oleh pemilik — bila ditolak, saldo kembali penuh.</p>
+          <label for="wdAmount">Jumlah (USD)</label>
+          <input id="wdAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="1.00" />
+          <label for="wdMethod">Metode pembayaran</label>
+          <select id="wdMethod"></select>
+          <label for="wdAccount">Nomor / alamat tujuan</label>
+          <input id="wdAccount" type="text" placeholder="Contoh: 08xxxxxxxxxx atau alamat USDT" />
+          <button class="btn block earn" id="btnWithdraw" style="margin-top:14px">Minta Penarikan</button>
+        </div>
+        <p class="secttl">Penarikan saya</p>
+        <div id="myWithdrawals"><div class="empty">Memuat…</div></div>
+      </section>
+
+      <!-- ================= RIWAYAT ================= -->
+      <section class="tabpage" id="page-history">
+        <p class="secttl" style="margin-top:2px">Riwayat transaksi</p>
+        <div class="card" style="margin-top:8px">
+          <div id="txList"><div class="empty">Memuat riwayat…</div></div>
+        </div>
+      </section>
+
+      <!-- ================= BANTUAN ================= -->
+      <section class="tabpage" id="page-help">
+        <p class="secttl" style="margin-top:2px">Bantuan</p>
+        <div class="card" style="margin-top:8px">
+          <h2>Cara mendapat dolar</h2>
+          <ul class="help">
+            <li><b>Tonton iklan</b> di Beranda — ada 3 format iklan Monetag, masing-masing berhadiah dolar, maksimal 20 iklan per hari.</li>
+            <li><b>Check-in harian</b> — hadiah naik tiap 10 hari beruntun: hari 1–10 $0.0005/hari, 11–20 $0.0010, 21–30 $0.0015, 31–40 $0.0020, 41–50 $0.0025. Terlewat sehari, streak mulai lagi dari awal.</li>
+            <li><b>Kerjakan tugas</b> di tab Tugas — tugas YouTube, shortlink, survei, dan microtask dari admin, masing-masing berhadiah dolar.</li>
+            <li><b>Undang teman</b> — bonus gabung untukmu saat teman bergabung lewat tautanmu, plus komisi 20% dari penghasilan tugasnya.</li>
+            <li><b>Leaderboard bulanan</b> — tonton iklan sebanyak-banyaknya dalam sebulan. Peringkat dihitung dari jumlah iklan bulan ini dan reset tiap tanggal 1. Pemenang (Juara 1 atau Top 3, sesuai pengaturan admin) mendapat hadiah giveaway yang dibayar manual oleh pemilik di akhir bulan.</li>
+            <li><b>Program Kreator</b> — buat video promosi AdPrize dan kirim tautannya di tab Tugas; pengajuan yang disetujui admin dibayar dolar.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Cara menarik dolar</h2>
+          <ul class="help">
+            <li>Kumpulkan saldo sampai minimal $1.00, lalu buka tab Tarik.</li>
+            <li>Pilih metode: DANA, OVO, GoPay, Transfer Bank, USDT, FaucetPay (USDT), atau FaucetPay (TON), lalu isi nomor/alamat tujuan dengan benar.</li>
+            <li>Saldo dipotong saat permintaan dibuat. Pemilik memeriksa dan membayar manual — bila permintaan ditolak, saldo kembali penuh ke akunmu.</li>
+          </ul>
+          <p class="small muted">Penarikan dibayar manual oleh pemilik dari penghasilan iklan aplikasi ini. Karena itu prosesnya tidak instan — mohon tunggu setelah mengajukan.</p>
+        </div>
+        <div class="card">
+          <h2>Larangan</h2>
+          <ul class="help">
+            <li>Jangan mengklik iklan sendiri berulang-ulang di luar batas harian atau memakai cara curang untuk memicu hadiah.</li>
+            <li>Jangan memakai bot, VPN, atau akun ganda untuk mengakali hadiah dan referral.</li>
+            <li>Pelanggaran bisa membuat akun <b>diblokir</b> dan saldo hangus.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Kontak</h2>
+          <p class="small">Bot resmi: <a class="gold" href="https://t.me/AdPrizeBot" target="_blank" rel="noopener">@AdPrizeBot</a></p>
+          <p class="small">Buka Mini App: <a class="gold" href="https://t.me/AdPrizeBot/adprize" target="_blank" rel="noopener">t.me/AdPrizeBot/adprize</a></p>
+        </div>
+      </section>
+
+      <!-- ================= ADMIN ================= -->
+      <section class="tabpage" id="page-admin">
+        <p class="secttl" style="margin-top:2px">Panel Admin</p>
+        <div class="card" style="margin-top:8px" id="adminGate">
+          <h2>Masuk Admin</h2>
+          <p class="small muted">Masukkan PIN admin untuk membuka panel.</p>
+          <label for="pinInput">PIN Admin</label>
+          <input id="pinInput" type="password" inputmode="text" autocomplete="off" placeholder="PIN" />
+          <button class="btn block" id="btnPin" style="margin-top:12px">Buka Panel</button>
+        </div>
+        <div id="adminPanel" style="display:none">
+          <div class="card" style="margin-top:8px">
+            <h2>Statistik</h2>
+            <div class="balance-row" style="margin-top:8px">
+              <div class="balance-stat"><div class="k">Pengguna Telegram</div><div class="v" id="stUsers">0</div></div>
+              <div class="balance-stat"><div class="k">Penarikan menunggu</div><div class="v" id="stPending">0</div></div>
+              <div class="balance-stat"><div class="k">Total dolar beredar</div><div class="v money" id="stCirculating">$0.0000</div></div>
+              <div class="balance-stat"><div class="k">Total dibayarkan</div><div class="v money" id="stPaid">$0.0000</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="admin-sec">
+              <h2>Pengaturan</h2>
+              <label>Hadiah Rewarded Interstitial (USD)</label><input id="setAdInter" type="number" step="0.0001" min="0" />
+              <label>Hadiah Rewarded Popup (USD)</label><input id="setAdPopup" type="number" step="0.0001" min="0" />
+              <label>Hadiah In-App Interstitial (USD)</label><input id="setAdInapp" type="number" step="0.0001" min="0" />
+              <label>Hadiah dasar check-in (USD, hari 1–10)</label><input id="setCheckin" type="number" step="0.0001" min="0" />
+              <label>Bonus referral gabung (USD)</label><input id="setRefBonus" type="number" step="0.0001" min="0" />
+              <label>Komisi referral (%)</label><input id="setRefPct" type="number" step="1" min="0" max="100" />
+              <label>Nama giveaway bulanan</label><input id="setPrizeName" type="text" placeholder="Giveaway Bulanan" />
+              <label>Hadiah giveaway per pemenang (USD)</label><input id="setPrizeUsd" type="number" step="0.01" min="0" />
+              <label>Pemenang giveaway</label><select id="setPrizeScope"><option value="top1">Juara 1 saja</option><option value="top3">Top 3</option></select>
+              <label>Batas iklan per hari</label><input id="setAdLimit" type="number" step="1" min="0" />
+              <label>Minimal penarikan (USD)</label><input id="setMinWd" type="number" step="0.01" min="0" />
+              <label>Metode pembayaran (satu per baris)</label><textarea id="setMethods" rows="5"></textarea>
+              <label>Monetag Tag ID</label><input id="setTagId" type="text" placeholder="Masih kosong" />
+              <label>Monetag Zone ID</label><input id="setZoneId" type="text" placeholder="Masih kosong" />
+              <label>SmartLink Monetag (URL)</label><input id="setSmartlink" type="url" placeholder="https://…" />
+              <label>Link Sponsor Adsterra (URL)</label><input id="setAdsterra" type="url" placeholder="https://…" />
+              <label>PIN Admin baru (kosongkan bila tidak diubah)</label><input id="setPin" type="text" autocomplete="off" placeholder="PIN baru" />
+              <button class="btn block" id="btnSaveSettings" style="margin-top:14px">Simpan Pengaturan</button>
+            </div>
+
+            <div class="admin-sec">
+              <h2>Permintaan Penarikan</h2>
+              <div id="adminWithdrawals"><div class="empty">Memuat…</div></div>
+            </div>
+
+            <div class="admin-sec">
+              <h2>Pemenang Giveaway Bulan Ini</h2>
+              <p class="small muted">Pemenang dihitung dari jumlah iklan bulan berjalan. Bayar manual lewat DANA/OVO/GoPay/Transfer Bank/USDT, lalu tandai di sini supaya tercatat.</p>
+              <div id="adminWinners"><div class="empty">Memuat…</div></div>
+            </div>
+
+            <div class="admin-sec">
+              <h2>Kelola Tugas</h2>
+              <label>Judul tugas</label><input id="taskTitle" type="text" placeholder="Judul" />
+              <label>Deskripsi</label><textarea id="taskDesc" rows="2" placeholder="Penjelasan singkat tugas"></textarea>
+              <label>Tautan URL</label><input id="taskUrl" type="url" placeholder="https://…" />
+              <label>Hadiah (USD)</label><input id="taskReward" type="number" step="0.0001" min="0" placeholder="0.0010" />
+              <button class="btn block" id="btnAddTask" style="margin-top:12px">Tambah Tugas</button>
+              <div id="adminTasks" style="margin-top:10px"></div>
+            </div>
+
+            <div class="admin-sec">
+              <h2>Program Kreator</h2>
+              <div id="adminCreators"><div class="empty">Memuat…</div></div>
+            </div>
+
+            <div class="admin-sec">
+              <h2>Kirim Pengumuman</h2>
+              <label>Isi pengumuman</label><textarea id="annText" rows="3" placeholder="Tulis pengumuman untuk semua pengguna…"></textarea>
+              <button class="btn block" id="btnAnnounce" style="margin-top:10px">Kirim Pengumuman</button>
+            </div>
+
+            <div class="admin-sec">
+              <h2>Daftar Pengguna</h2>
+              <div id="adminUsers"><div class="empty">Memuat…</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- pratinjau iklan jujur -->
+    <div class="overlay" id="adOverlay">
+      <div class="adprev">
+        <span class="tag">CONTOH TAMPILAN</span>
+        <div class="big">📺</div>
+        <p><b>Ini bukan iklan asli.</b></p>
+        <p class="small muted">Iklan Monetag belum diatur oleh admin (Tag ID / Zone ID masih kosong), jadi pratinjau ini hanya menunjukkan tempat iklan akan muncul. <b>Tidak ada hadiah</b> dari pratinjau ini.</p>
+        <div class="bar"><i id="adBar"></i></div>
+        <p class="small muted" id="adCount" style="margin-top:8px">5 detik</p>
+      </div>
+    </div>
+
+    <div id="toast" role="status"></div>
+
+    <nav class="tabs" id="tabbar" style="display:none">
+      <div class="in">
+        <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Beranda</button>
+        <button data-tab="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>Tugas</button>
+        <button data-tab="rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg>Peringkat</button>
+        <button data-tab="withdraw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>Tarik</button>
+        <button data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5M12 7v5l3 2"/></svg>Riwayat</button>
+        <button data-tab="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14M12 17.5h.01"/></svg>Bantuan</button>
+        <button data-tab="admin" id="tabAdminBtn" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2.1-1.63-2-3.46-2.49 1a7 7 0 0 0-2.42-1.4L13.66 2.6h-3.32l-.39 2.51a7 7 0 0 0-2.42 1.4l-2.49-1-2 3.46 2.1 1.63a7 7 0 0 0 0 2.8l-2.1 1.63 2 3.46 2.49-1a7 7 0 0 0 2.42 1.4l.39 2.51h3.32l.39-2.51a7 7 0 0 0 2.42-1.4l2.49 1 2-3.46-2.1-1.63c.1-.45.14-.92.14-1.4z"/></svg>Admin</button>
+      </div>
+    </nav>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script>
+    (function(){
+      "use strict";
+      var OWNER_TG_ID = 1817189133;
+      var BOT_LINK = "https://t.me/AdPrizeBot";
+      var MINIAPP_LINK = "https://t.me/AdPrizeBot/adprize";
+      var DEFAULT_SETTINGS = {
+        adRewardInterstitial: 0.0006,
+        adRewardPopup: 0.0005,
+        adRewardInapp: 0.0005,
+        checkinBase: 0.0005,
+        refJoinBonus: 0.005,
+        refCommissionPct: 20,
+        monthlyPrizeName: "Giveaway Bulanan",
+        monthlyPrizeUsd: 0,
+        monthlyPrizeScope: "top1",
+        dailyAdLimit: 20,
+        minWithdraw: 1.00,
+        payMethods: ["DANA","OVO","GoPay","Transfer Bank","USDT","FaucetPay (USDT)","FaucetPay (TON)"],
+        monetagTagId: "",
+        monetagZoneId: "",
+        smartlink: "",
+        adsterraLink: "",
+        adminPin: "aditiar125"
+      };
+
+      var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      var tgUser = null, startParam = "";
+      if (tg) {
+        try { tg.ready(); tg.expand(); } catch(e){}
+        if (tg.initDataUnsafe) { tgUser = tg.initDataUnsafe.user || null; startParam = tg.initDataUnsafe.start_param || ""; }
+      }
+
+      var $ = function(id){ return document.getElementById(id); };
+      function fmt(n){ return "$" + (Number(n)||0).toFixed(4); }
+      function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+      function todayStr(d){ d = d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+      function yesterdayStr(){ var d=new Date(); d.setDate(d.getDate()-1); return todayStr(d); }
+      function monthKey(d){ d = d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
+      function monthLabel(d){ d = d||new Date(); return d.toLocaleDateString("id-ID",{month:"long",year:"numeric"}); }
+      function dateLabel(ts){ if(!ts) return ""; var d = ts.toDate ? ts.toDate() : new Date(ts); return d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}) + " " + d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}); }
+      var toastTimer = null;
+      function toast(msg, err){
+        var t = $("toast"); t.textContent = msg; t.className = err ? "err" : ""; t.style.display = "block"; t.id = "toast";
+        clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.style.display = "none"; }, 3400);
+      }
+
+      /* ---------- Firebase ---------- */
+      var db = null, auth = null, bootError = null;
+      try {
+        firebase.initializeApp({
+          apiKey: "AIzaSyBkx1vroDrFuPLm1PeQ25AR1pHE4vfWKDw",
+          authDomain: "adprize-c7ddb.firebaseapp.com",
+          projectId: "adprize-c7ddb",
+          storageBucket: "adprize-c7ddb.firebasestorage.app",
+          messagingSenderId: "568282413184",
+          appId: "1:568282413184:web:619820e33feababb928e65"
+        });
+        auth = firebase.auth(); db = firebase.firestore();
+      } catch(e){ bootError = e; }
+
+      var S = {
+        uid: null, docId: null, me: null, settings: Object.assign({}, DEFAULT_SETTINGS),
+        tasks: [], myWithdrawals: [], myTx: [], myCreators: [],
+        allUsers: [], allWithdrawals: [], allCreators: [], announcements: [],
+        openedTasks: {}, adBusy: false, adminUnlocked: false, monetagLoadedFor: ""
+      };
+      function myRef(){ return db.collection("users").doc(S.docId); }
+      function isOwner(){ return !!(tgUser && Number(tgUser.id) === OWNER_TG_ID); }
+      function isBlocked(){ return !!(S.me && S.me.blocked); }
+
+      function logTx(userDocId, tgId, type, amount, desc){
+        return db.collection("transactions").add({
+          userDocId: userDocId, tgId: tgId || null, type: type, amount: amount, desc: desc,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        }).catch(function(){});
+      }
+
+      /* ---------- Monetag: dimuat dinamis dari pengaturan ---------- */
+      function loadMonetag(){
+        var zone = (S.settings.monetagZoneId || "").trim();
+        var tag = (S.settings.monetagTagId || "").trim();
+        var key = zone || tag;
+        if (!key || S.monetagLoadedFor === key) return;
+        S.monetagLoadedFor = key;
+        var s = document.createElement("script");
+        if (zone) {
+          s.src = "//libtl.com/sdk.js";
+          s.setAttribute("data-zone", zone);
+          s.setAttribute("data-sdk", "show_" + zone);
+        } else {
+          s.src = tag; // Tag ID berupa URL skrip dari panel Monetag admin
+        }
+        s.async = true;
+        document.head.appendChild(s);
+      }
+      function monetagShowFn(){
+        var zone = (S.settings.monetagZoneId || "").trim();
+        if (zone && typeof window["show_" + zone] === "function") return window["show_" + zone];
+        return null;
+      }
+
+      /* ---------- Inisialisasi pengguna ---------- */
+      function start(){
+        if (bootError || !db) {
+          $("boot").innerHTML = "Tidak bisa terhubung ke server AdPrize. Periksa koneksi internet lalu buka lagi aplikasi ini.";
+          return;
+        }
+        auth.onAuthStateChanged(function(user){
+          if (!user) { auth.signInAnonymously().catch(function(e){ $("boot").innerHTML = "Gagal masuk: " + esc(e.message||e); }); return; }
+          if (S.uid) return;
+          S.uid = user.uid;
+          initUser().then(function(){ subscribeAll(); showApp(); }).catch(function(e){
+            $("boot").innerHTML = "Gagal memuat data pengguna: " + esc(e.message||e);
+          });
+        });
+      }
+
+      function initUser(){
+        S.docId = tgUser ? ("tg" + tgUser.id) : S.uid;
+        var ref = myRef();
+        return ref.get().then(function(snap){
+          if (snap.exists) {
+            var patch = {};
+            if (tgUser) {
+              if (snap.data().username !== (tgUser.username||"")) patch.username = tgUser.username||"";
+              if (snap.data().firstName !== (tgUser.first_name||"")) patch.firstName = tgUser.first_name||"";
+            }
+            if (Object.keys(patch).length) return ref.update(patch);
+            return null;
+          }
+          var referredBy = null;
+          if (startParam && startParam.indexOf("AP") === 0) {
+            var cand = startParam.slice(2).replace(/[^0-9]/g, "");
+            if (cand && (!tgUser || cand !== String(tgUser.id))) referredBy = cand;
+          }
+          var doc = {
+            tgId: tgUser ? Number(tgUser.id) : null,
+            uid: S.uid,
+            username: tgUser ? (tgUser.username||"") : "",
+            firstName: tgUser ? (tgUser.first_name||"Pengguna") : "Pengguna Web",
+            balance: 0, totalEarned: 0, totalPaid: 0,
+            adsToday: 0, adsDate: todayStr(),
+            adsMonth: 0, adsMonthKey: "",
+            lastCheckin: "", streak: 0,
+            claimedTasks: [], referredBy: referredBy, refCount: 0,
+            blocked: false, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+          return ref.set(doc).then(function(){
+            if (!referredBy) return null;
+            var invRef = db.collection("users").doc("tg" + referredBy);
+            return invRef.get().then(function(inv){
+              if (!inv.exists) return null;
+              var bonus = Number(S.settings.refJoinBonus) || 0;
+              var batch = db.batch();
+              batch.update(invRef, {
+                balance: firebase.firestore.FieldValue.increment(bonus),
+                totalEarned: firebase.firestore.FieldValue.increment(bonus),
+                refCount: firebase.firestore.FieldValue.increment(1)
+              });
+              return batch.commit().then(function(){
+                return logTx("tg" + referredBy, Number(referredBy), "referral", bonus, "Bonus teman bergabung lewat tautanmu");
+              });
+            }).catch(function(){});
+          });
+        });
+      }
+
+      /* ---------- Langganan data (semua angka dari Firestore) ---------- */
+      function subscribeAll(){
+        myRef().onSnapshot(function(snap){ if (snap.exists) { S.me = snap.data(); renderHome(); renderWithdrawBits(); } });
+        db.collection("settings").doc("main").onSnapshot(function(snap){
+          if (snap.exists) S.settings = Object.assign({}, DEFAULT_SETTINGS, snap.data());
+          renderSettingsBits(); loadMonetag();
+          if (S.adminUnlocked) fillSettingsForm();
+        }, function(){ renderSettingsBits(); });
+        db.collection("tasks").orderBy("createdAt", "desc").onSnapshot(function(q){
+          S.tasks = []; q.forEach(function(d){ var t = d.data(); t.id = d.id; S.tasks.push(t); });
+          renderTasks(); renderAdminTasks();
+        });
+        db.collection("withdrawals").where("userDocId", "==", S.docId).onSnapshot(function(q){
+          S.myWithdrawals = []; q.forEach(function(d){ var w = d.data(); w.id = d.id; S.myWithdrawals.push(w); });
+          S.myWithdrawals.sort(byCreatedDesc); renderMyWithdrawals();
+        });
+        db.collection("transactions").where("userDocId", "==", S.docId).onSnapshot(function(q){
+          S.myTx = []; q.forEach(function(d){ var t = d.data(); t.id = d.id; S.myTx.push(t); });
+          S.myTx.sort(byCreatedDesc); renderTx();
+        });
+        db.collection("creatorSubmissions").where("userDocId", "==", S.docId).onSnapshot(function(q){
+          S.myCreators = []; q.forEach(function(d){ var c = d.data(); c.id = d.id; S.myCreators.push(c); });
+          S.myCreators.sort(byCreatedDesc); renderMyCreators();
+        });
+        db.collection("notifications").orderBy("createdAt", "desc").limit(5).onSnapshot(function(q){
+          S.announcements = []; q.forEach(function(d){ S.announcements.push(d.data()); });
+          renderAnnouncements();
+        });
+        db.collection("users").onSnapshot(function(q){
+          S.allUsers = []; q.forEach(function(d){ var u = d.data(); u.docId = d.id; S.allUsers.push(u); });
+          renderRank(); renderMonthlyRank(); if (S.adminUnlocked) { renderAdminStats(); renderAdminUsers(); renderMonthlyWinners(); }
+        });
+        db.collection("withdrawals").orderBy("createdAt", "desc").onSnapshot(function(q){
+          S.allWithdrawals = []; q.forEach(function(d){ var w = d.data(); w.id = d.id; S.allWithdrawals.push(w); });
+          if (S.adminUnlocked) { renderAdminStats(); renderAdminWithdrawals(); }
+        });
+        db.collection("creatorSubmissions").orderBy("createdAt", "desc").onSnapshot(function(q){
+          S.allCreators = []; q.forEach(function(d){ var c = d.data(); c.id = d.id; S.allCreators.push(c); });
+          if (S.adminUnlocked) renderAdminCreators();
+        });
+      }
+      function byCreatedDesc(a, b){
+        var ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+        var tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+        return tb - ta;
+      }
+
+      function showApp(){
+        $("boot").style.display = "none";
+        $("tabbar").style.display = "block";
+        if (isOwner()) $("tabAdminBtn").style.display = "";
+        switchTab("home");
+      }
+
+      /* ---------- Navigasi tab ---------- */
+      function switchTab(name){
+        var pages = ["home","tasks","rank","withdraw","history","help","admin"];
+        pages.forEach(function(p){ $("page-" + p).classList.toggle("on", p === name); });
+        var btns = document.querySelectorAll("nav.tabs button");
+        btns.forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-tab") === name); });
+        window.scrollTo(0, 0);
+      }
+      document.querySelectorAll("nav.tabs button").forEach(function(b){
+        b.addEventListener("click", function(){ switchTab(b.getAttribute("data-tab")); });
+      });
+
+      /* ---------- Render: Beranda ---------- */
+      function adsToday(){
+        if (!S.me) return 0;
+        return S.me.adsDate === todayStr() ? (S.me.adsToday || 0) : 0;
+      }
+      function checkinRewardFor(streakDay){
+        var base = Number(S.settings.checkinBase) || 0.0005;
+        var tier = Math.ceil(streakDay / 10); if (tier > 5) tier = 5; if (tier < 1) tier = 1;
+        return base * tier;
+      }
+      function nextStreak(){
+        if (!S.me) return 1;
+        if (S.me.lastCheckin === todayStr()) return S.me.streak || 0;
+        if (S.me.lastCheckin === yesterdayStr()) return (S.me.streak || 0) + 1;
+        return 1;
+      }
+      function renderHome(){
+        if (!S.me) return;
+        $("uName").textContent = S.me.firstName || "Pengguna";
+        $("uBalance").textContent = fmt(S.me.balance);
+        $("uTotal").textContent = fmt(S.me.totalEarned);
+        $("uAds").textContent = adsToday();
+        $("uAdsMonth").textContent = (S.me.adsMonthKey === monthKey() ? (S.me.adsMonth || 0) : 0);
+        $("blockedBox").style.display = isBlocked() ? "block" : "none";
+        var st = nextStreak(), done = S.me.lastCheckin === todayStr();
+        $("streakNow").textContent = (S.me.streak || 0) + " hari";
+        $("checkinReward").textContent = fmt(checkinRewardFor(done ? (S.me.streak||1) : st));
+        var track = "";
+        var startDay = Math.floor(((done ? (S.me.streak||1) : st) - 1) / 10) * 10 + 1;
+        for (var d = startDay; d < startDay + 10; d++) {
+          var cls = "streak-dot";
+          if (d < st || (done && d <= (S.me.streak||0))) cls += " on";
+          if ((done && d === (S.me.streak||0)) || (!done && d === st)) cls += " today";
+          track += '<div class="' + cls + '">' + d + '</div>';
+        }
+        $("streakTrack").innerHTML = track;
+        var btn = $("btnCheckin");
+        if (done) { btn.disabled = true; btn.textContent = "Sudah Check-in Hari Ini ✓"; }
+        else { btn.disabled = isBlocked(); btn.textContent = "Check-in Sekarang (+" + fmt(checkinRewardFor(st)).replace("$","$") + ")"; }
+        // referral
+        if (tgUser) {
+          $("refCode").textContent = "AP" + tgUser.id;
+          $("refLink").textContent = MINIAPP_LINK + "?startapp=AP" + tgUser.id;
+        } else {
+          $("refCode").textContent = "Buka dari Telegram untuk kode referral";
+          $("refLink").textContent = MINIAPP_LINK;
+        }
+        $("refCount").textContent = S.me.refCount || 0;
+        document.querySelectorAll(".earn").forEach(function(el){ if (isBlocked()) el.disabled = true; });
+      }
+      function renderSettingsBits(){
+        var st = S.settings;
+        $("rwInterstitial").textContent = "+" + fmt(st.adRewardInterstitial);
+        $("rwPopup").textContent = "+" + fmt(st.adRewardPopup);
+        $("rwInapp").textContent = "+" + fmt(st.adRewardInapp);
+        $("uAdsMax").textContent = " / " + st.dailyAdLimit;
+        $("refBonusLbl").textContent = fmt(st.refJoinBonus);
+        $("refPctLbl").textContent = (st.refCommissionPct || 0) + "%";
+        $("wdMin").textContent = fmt(st.minWithdraw);
+        var sel = $("wdMethod"), cur = sel.value;
+        sel.innerHTML = (st.payMethods || []).map(function(m){ return '<option value="' + esc(m) + '">' + esc(m) + '</option>'; }).join("");
+        if (cur) sel.value = cur;
+        renderSponsors();
+        if (S.me) renderHome();
+      }
+      function renderWithdrawBits(){ if (S.me) $("wdBalance").textContent = fmt(S.me.balance); }
+      function renderAnnouncements(){
+        if (!S.announcements.length) { $("announceBox").innerHTML = ""; return; }
+        $("announceBox").innerHTML = S.announcements.map(function(a){
+          return '<div class="notice"><b>📢 Pengumuman</b><br>' + esc(a.text || "") + '<div class="small muted" style="margin-top:4px">' + esc(dateLabel(a.createdAt)) + '</div></div>';
+        }).join("");
+      }
+      function renderSponsors(){
+        var html = "";
+        if ((S.settings.smartlink || "").trim()) {
+          html += '<div class="card"><a class="sponsor" href="' + esc(S.settings.smartlink) + '" target="_blank" rel="noopener sponsored">'
+            + '<span class="ad-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7.07 0l3.5-3.5a5 5 0 0 0-7.07-7.07L12 5"/><path d="M14 10a5 5 0 0 0-7.07 0L3.43 13.5a5 5 0 0 0 7.07 7.07L12 19"/></svg></span>'
+            + '<span><b>SmartLink Monetag</b><div class="small muted">Tautan sponsor resmi dari Monetag — klik untuk mendukung AdPrize.</div></span></a></div>';
+        }
+        if ((S.settings.adsterraLink || "").trim()) {
+          html += '<div class="card"><a class="sponsor" href="' + esc(S.settings.adsterraLink) + '" target="_blank" rel="noopener sponsored">'
+            + '<span class="ad-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.6 6.2L21 9l-5 4.4L17.5 20 12 16.7 6.5 20 8 13.4 3 9l6.4-.8z"/></svg></span>'
+            + '<span><b>Sponsor Adsterra</b><div class="small muted">Kunjungi sponsor kami — dukunganmu menjaga AdPrize tetap gratis.</div></span></a></div>';
+        }
+        $("sponsorBox").innerHTML = html;
+      }
+
+      /* ---------- Iklan ---------- */
+      function setAdButtons(disabled, note){
+        document.querySelectorAll("[data-ad]").forEach(function(b){ b.disabled = disabled; });
+        if (note != null) $("adNote").textContent = note;
+      }
+      function creditAd(kind, reward){
+        var today = todayStr();
+        var mk = monthKey();
+        var patch = {
+          balance: firebase.firestore.FieldValue.increment(reward),
+          totalEarned: firebase.firestore.FieldValue.increment(reward),
+          adsToday: (S.me.adsDate === today ? (S.me.adsToday||0) : 0) + 1,
+          adsDate: today,
+          adsMonth: (S.me.adsMonthKey === mk ? (S.me.adsMonth||0) : 0) + 1,
+          adsMonthKey: mk
+        };
+        return myRef().update(patch).then(function(){
+          return logTx(S.docId, tgUser ? Number(tgUser.id) : null, "iklan", reward, "Hadiah iklan " + kind);
+        });
+      }
+      function cooldown(){
+        var left = 3;
+        setAdButtons(true, "Hadiah masuk. Tunggu " + left + " detik sebelum iklan berikutnya…");
+        var iv = setInterval(function(){
+          left--;
+          if (left <= 0) { clearInterval(iv); S.adBusy = false; setAdButtons(isBlocked(), "Hadiah masuk otomatis setelah iklan selesai ditonton."); }
+          else $("adNote").textContent = "Hadiah masuk. Tunggu " + left + " detik sebelum iklan berikutnya…";
+        }, 1000);
+      }
+      function showPreview(){
+        var ov = $("adOverlay"); ov.classList.add("on");
+        var left = 5;
+        $("adCount").textContent = left + " detik";
+        $("adBar").style.transition = "none"; $("adBar").style.width = "0%";
+        setTimeout(function(){ $("adBar").style.transition = "width 5s linear"; $("adBar").style.width = "100%"; }, 30);
+        var iv = setInterval(function(){
+          left--;
+          if (left <= 0) {
+            clearInterval(iv); ov.classList.remove("on"); S.adBusy = false; setAdButtons(isBlocked());
+            toast("Pratinjau selesai — tidak ada hadiah karena iklan asli belum tersedia.", true);
+          } else $("adCount").textContent = left + " detik";
+        }, 1000);
+      }
+      document.querySelectorAll("[data-ad]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          if (!S.me || S.adBusy) return;
+          if (isBlocked()) { toast("Akun diblokir.", true); return; }
+          var limit = Number(S.settings.dailyAdLimit) || 0;
+          if (adsToday() >= limit) { toast("Batas " + limit + " iklan hari ini sudah tercapai. Coba lagi besok.", true); return; }
+          var kind = btn.getAttribute("data-ad");
+          var reward = kind === "interstitial" ? Number(S.settings.adRewardInterstitial)
+                     : kind === "popup" ? Number(S.settings.adRewardPopup)
+                     : Number(S.settings.adRewardInapp);
+          S.adBusy = true; setAdButtons(true, "Memuat iklan…");
+          var fn = monetagShowFn();
+          if (!fn) { showPreview(); return; }
+          var settled = false;
+          var failSafe = setTimeout(function(){
+            if (settled) return; settled = true; S.adBusy = false; setAdButtons(isBlocked());
+            toast("Iklan tidak merespons. Coba lagi.", true);
+          }, 30000);
+          try {
+            Promise.resolve(fn()).then(function(){
+              if (settled) return; settled = true; clearTimeout(failSafe);
+              creditAd(kind, reward).then(function(){
+                toast("+" + fmt(reward) + " masuk dari iklan.");
+                cooldown();
+              }).catch(function(){ S.adBusy = false; setAdButtons(isBlocked()); });
+            }, function(){
+              if (settled) return; settled = true; clearTimeout(failSafe);
+              S.adBusy = false; setAdButtons(isBlocked());
+              toast("Iklan ditutup sebelum selesai — tidak ada hadiah.", true);
+            });
+          } catch(e) {
+            clearTimeout(failSafe); S.adBusy = false; setAdButtons(isBlocked());
+            showPreview();
+          }
+        });
+      });
+
+      /* ---------- Check-in ---------- */
+      $("btnCheckin").addEventListener("click", function(){
+        if (!S.me || isBlocked()) return;
+        if (S.me.lastCheckin === todayStr()) { toast("Kamu sudah check-in hari ini.", true); return; }
+        var st = nextStreak(), reward = checkinRewardFor(st);
+        myRef().update({
+          balance: firebase.firestore.FieldValue.increment(reward),
+          totalEarned: firebase.firestore.FieldValue.increment(reward),
+          lastCheckin: todayStr(), streak: st
+        }).then(function(){
+          return logTx(S.docId, tgUser ? Number(tgUser.id) : null, "checkin", reward, "Check-in harian hari ke-" + st);
+        }).then(function(){ toast("Check-in berhasil: +" + fmt(reward) + " (beruntun " + st + " hari)."); })
+          .catch(function(e){ toast("Gagal check-in: " + (e.message||e), true); });
+      });
+
+      /* ---------- Referral: salin tautan ---------- */
+      $("btnCopyRef").addEventListener("click", function(){
+        var txt = $("refLink").textContent;
+        function done(){ toast("Tautan undangan disalin."); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ fallback(); });
+        else fallback();
+        function fallback(){
+          var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta);
+          ta.select(); try { document.execCommand("copy"); done(); } catch(e){ toast("Salin manual tautan di kotak di atas.", true); }
+          document.body.removeChild(ta);
+        }
+      });
+
+      /* ---------- Tugas ---------- */
+      function renderTasks(){
+        var box = $("taskList");
+        if (!S.tasks.length) { box.innerHTML = '<div class="card" style="margin-top:8px"><div class="empty">Belum ada tugas. Admin belum menambahkan tugas apa pun.</div></div>'; return; }
+        var claimed = (S.me && S.me.claimedTasks) || [];
+        box.innerHTML = S.tasks.map(function(t){
+          var done = claimed.indexOf(t.id) >= 0;
+          var opened = !!S.openedTasks[t.id];
+          return '<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:10px">'
+            + '<div class="tt">' + esc(t.title) + '</div><div class="rw money">+' + fmt(t.reward) + '</div></div>'
+            + (t.desc ? '<p class="small muted">' + esc(t.desc) + '</p>' : '')
+            + '<div class="row">'
+            + (done ? '<span class="pill ok">Sudah diklaim ✓</span>'
+                    : '<button class="btn sm ghost" data-work="' + t.id + '">Kerjakan</button>'
+                    + '<button class="btn sm" data-claim="' + t.id + '"' + (opened ? '' : ' disabled') + '>Klaim ' + fmt(t.reward) + '</button>')
+            + '</div>' + (done || opened ? '' : '<p class="small muted" style="margin-top:6px">Ketuk "Kerjakan" dulu untuk membuka tautan tugas, lalu kembali dan klaim.</p>')
+            + '</div>';
+        }).join("");
+        box.querySelectorAll("[data-work]").forEach(function(b){
+          b.addEventListener("click", function(){
+            var t = S.tasks.filter(function(x){ return x.id === b.getAttribute("data-work"); })[0];
+            if (!t) return;
+            S.openedTasks[t.id] = true;
+            if (tg && tg.openLink) tg.openLink(t.url); else window.open(t.url, "_blank");
+            renderTasks();
+          });
+        });
+        box.querySelectorAll("[data-claim]").forEach(function(b){
+          b.addEventListener("click", function(){ claimTask(b.getAttribute("data-claim")); });
+        });
+      }
+      function claimTask(taskId){
+        if (!S.me || isBlocked()) { toast("Akun diblokir.", true); return; }
+        var t = S.tasks.filter(function(x){ return x.id === taskId; })[0];
+        if (!t) return;
+        if ((S.me.claimedTasks || []).indexOf(taskId) >= 0) { toast("Tugas ini sudah pernah kamu klaim.", true); return; }
+        var reward = Number(t.reward) || 0;
+        myRef().update({
+          balance: firebase.firestore.FieldValue.increment(reward),
+          totalEarned: firebase.firestore.FieldValue.increment(reward),
+          claimedTasks: firebase.firestore.FieldValue.arrayUnion(taskId)
+        }).then(function(){
+          return logTx(S.docId, tgUser ? Number(tgUser.id) : null, "tugas", reward, "Tugas: " + t.title);
+        }).then(function(){
+          toast("Tugas selesai: +" + fmt(reward) + ".");
+          // Komisi referral dari penghasilan tugas
+          var refBy = S.me.referredBy;
+          var pct = Number(S.settings.refCommissionPct) || 0;
+          if (refBy && pct > 0 && reward > 0) {
+            var comm = reward * pct / 100;
+            var invRef = db.collection("users").doc("tg" + refBy);
+            invRef.get().then(function(inv){
+              if (!inv.exists) return;
+              invRef.update({
+                balance: firebase.firestore.FieldValue.increment(comm),
+                totalEarned: firebase.firestore.FieldValue.increment(comm)
+              }).then(function(){
+                logTx("tg" + refBy, Number(refBy), "referral", comm, "Komisi " + pct + "% dari tugas teman (" + (S.me.firstName || "teman") + ")");
+              }).catch(function(){});
+            }).catch(function(){});
+          }
+        }).catch(function(e){ toast("Gagal klaim: " + (e.message||e), true); });
+      }
+
+      /* ---------- Program Kreator (pengguna) ---------- */
+      function platformOf(url){
+        url = (url || "").toLowerCase();
+        if (url.indexOf("youtube.com") >= 0 || url.indexOf("youtu.be") >= 0) return "YouTube";
+        if (url.indexOf("tiktok.com") >= 0) return "TikTok";
+        if (url.indexOf("instagram.com") >= 0) return "Instagram Reels";
+        if (url.indexOf("x.com") >= 0 || url.indexOf("twitter.com") >= 0) return "X";
+        return "";
+      }
+      function statusPill(s){
+        if (s === "Disetujui") return '<span class="pill ok">Disetujui</span>';
+        if (s === "Ditolak") return '<span class="pill no">Ditolak</span>';
+        return '<span class="pill wait">Menunggu</span>';
+      }
+      $("btnCreator").addEventListener("click", function(){
+        if (isBlocked()) { toast("Akun diblokir.", true); return; }
+        var url = $("creatorUrl").value.trim();
+        var plat = platformOf(url);
+        if (!plat) { toast("Tautan harus dari YouTube, TikTok, Instagram Reels, atau X.", true); return; }
+        db.collection("creatorSubmissions").add({
+          userDocId: S.docId, tgId: tgUser ? Number(tgUser.id) : null,
+          username: S.me ? (S.me.username || "") : "", firstName: S.me ? (S.me.firstName || "") : "",
+          url: url, platform: plat, status: "Menunggu", reward: 0,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        }).then(function(){ $("creatorUrl").value = ""; toast("Pengajuan kreator terkirim. Tunggu tinjauan admin."); })
+          .catch(function(e){ toast("Gagal mengirim: " + (e.message||e), true); });
+      });
+      function renderMyCreators(){
+        var box = $("creatorList");
+        if (!S.myCreators.length) { box.innerHTML = '<p class="small muted">Belum ada pengajuan.</p>'; return; }
+        box.innerHTML = S.myCreators.map(function(c){
+          return '<div class="hist"><div><div class="small"><b>' + esc(c.platform) + '</b> · ' + esc(dateLabel(c.createdAt)) + '</div>'
+            + '<div class="small muted" style="word-break:break-all">' + esc(c.url) + '</div></div>'
+            + '<div style="text-align:right">' + statusPill(c.status) + (c.status === "Disetujui" ? '<div class="amt plus money small">+' + fmt(c.reward) + '</div>' : '') + '</div></div>';
+        }).join("");
+      }
+
+      /* ---------- Peringkat ---------- */
+      function renderRank(){
+        var byTg = {};
+        S.allUsers.forEach(function(u){
+          if (!u.tgId) return;
+          var k = String(u.tgId);
+          if (!byTg[k] || (u.totalEarned || 0) > (byTg[k].totalEarned || 0)) byTg[k] = u;
+        });
+        var rows = Object.keys(byTg).map(function(k){ return byTg[k]; })
+          .sort(function(a, b){ return (b.totalEarned || 0) - (a.totalEarned || 0); }).slice(0, 10);
+        var box = $("rankList");
+        if (!rows.length) { box.innerHTML = '<div class="empty">Belum ada data peringkat.</div>'; return; }
+        var html = '<table class="lb"><tr><th>#</th><th>Pengguna</th><th class="n">Total</th></tr>';
+        rows.forEach(function(u, i){
+          var mine = tgUser && Number(u.tgId) === Number(tgUser.id);
+          var name = u.username ? "@" + u.username : (u.firstName || "Pengguna");
+          html += '<tr class="' + (mine ? "me" : "") + '"><td><span class="rank' + (i < 3 ? " top" : "") + '">' + (i + 1) + '</span></td>'
+            + '<td>' + esc(name) + (mine ? ' <span class="pill wait">Kamu</span>' : '') + '</td>'
+            + '<td class="n money">' + fmt(u.totalEarned) + '</td></tr>';
+        });
+        box.innerHTML = html + '</table>';
+      }
+
+      /* ---------- Peringkat bulanan ---------- */
+      function adsThisMonth(u){
+        if (!u) return 0;
+        return u.adsMonthKey === monthKey() ? (u.adsMonth || 0) : 0;
+      }
+      function monthlyRows(){
+        var byTg = {};
+        S.allUsers.forEach(function(u){
+          if (!u.tgId) return;
+          var k = String(u.tgId);
+          if (!byTg[k] || adsThisMonth(u) > adsThisMonth(byTg[k])) byTg[k] = u;
+        });
+        return Object.keys(byTg).map(function(k){ return byTg[k]; })
+          .filter(function(u){ return adsThisMonth(u) > 0; })
+          .sort(function(a, b){ return adsThisMonth(b) - adsThisMonth(a); });
+      }
+      function renderMonthlyRank(){
+        var st = S.settings;
+        var scope = st.monthlyPrizeScope === "top3" ? "Top 3" : "Juara 1";
+        $("monthlyTitle").textContent = (st.monthlyPrizeName || "Giveaway Bulanan") + " \u2014 " + monthLabel();
+        var prize = Number(st.monthlyPrizeUsd) || 0;
+        $("monthlyPrizeInfo").textContent = prize > 0
+          ? ("Hadiah bulan ini: " + fmt(prize) + " per pemenang untuk " + scope + ". Pemenang dibayar manual oleh pemilik di akhir bulan.")
+          : "Hadiah bulan ini diumumkan admin.";
+        var rows = monthlyRows().slice(0, 10);
+        var box = $("monthlyRankList");
+        if (!rows.length) { box.innerHTML = '<div class="empty">Belum ada yang menonton iklan bulan ini. Jadilah yang pertama!</div>'; return; }
+        var html = '<table class="lb"><tr><th>#</th><th>Pengguna</th><th class="n">Iklan</th></tr>';
+        rows.forEach(function(u, i){
+          var mine = tgUser && Number(u.tgId) === Number(tgUser.id);
+          var name = u.username ? "@" + u.username : (u.firstName || "Pengguna");
+          html += '<tr class="' + (mine ? "me" : "") + '"><td><span class="rank' + (i < 3 ? " top" : "") + '">' + (i + 1) + '</span></td>'
+            + '<td>' + esc(name) + (mine ? ' <span class="pill wait">Kamu</span>' : '') + '</td>'
+            + '<td class="n money">' + adsThisMonth(u) + '</td></tr>';
+        });
+        box.innerHTML = html + '</table>';
+        if (tgUser) {
+          var all = monthlyRows();
+          var myIdx = -1;
+          for (var j = 0; j < all.length; j++) { if (Number(all[j].tgId) === Number(tgUser.id)) { myIdx = j; break; } }
+          if (myIdx >= 10) {
+            box.innerHTML += '<p class="small" style="margin-top:10px">Peringkat kamu: <b>#' + (myIdx + 1) + '</b> dengan ' + adsThisMonth(all[myIdx]) + ' iklan bulan ini.</p>';
+          }
+        }
+      }
+
+      /* ---------- Tarik ---------- */
+      $("btnWithdraw").addEventListener("click", function(){
+        if (!S.me || isBlocked()) { toast("Akun diblokir.", true); return; }
+        var amt = parseFloat($("wdAmount").value);
+        var method = $("wdMethod").value;
+        var account = $("wdAccount").value.trim();
+        var min = Number(S.settings.minWithdraw) || 1;
+        if (!amt || amt <= 0) { toast("Isi jumlah penarikan dulu.", true); return; }
+        if (amt < min) { toast("Minimal penarikan " + fmt(min) + ".", true); return; }
+        if (amt > (S.me.balance || 0)) { toast("Saldo tidak cukup.", true); return; }
+        if (!method) { toast("Pilih metode pembayaran.", true); return; }
+        if (!account) { toast("Isi nomor/alamat tujuan.", true); return; }
+        var ref = myRef();
+        ref.update({ balance: firebase.firestore.FieldValue.increment(-amt) }).then(function(){
+          return db.collection("withdrawals").add({
+            userDocId: S.docId, tgId: tgUser ? Number(tgUser.id) : null,
+            username: S.me.username || "", firstName: S.me.firstName || "",
+            amount: amt, method: method, account: account, status: "Menunggu",
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        }).then(function(){
+          return logTx(S.docId, tgUser ? Number(tgUser.id) : null, "tarik", -amt, "Permintaan tarik via " + method);
+        }).then(function(){
+          $("wdAmount").value = ""; $("wdAccount").value = "";
+          toast("Permintaan penarikan terkirim. Saldo dipotong, menunggu pembayaran manual.");
+        }).catch(function(e){ toast("Gagal meminta penarikan: " + (e.message||e), true); });
+      });
+      function renderMyWithdrawals(){
+        var box = $("myWithdrawals");
+        if (!S.myWithdrawals.length) { box.innerHTML = '<div class="card" style="margin-top:8px"><div class="empty">Belum ada permintaan penarikan.</div></div>'; return; }
+        box.innerHTML = S.myWithdrawals.map(function(w){
+          return '<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:10px"><b class="money">' + fmt(w.amount) + '</b>' + statusPill(w.status) + '</div>'
+            + '<p class="small muted">' + esc(w.method) + ' · ' + esc(w.account) + '<br>' + esc(dateLabel(w.createdAt)) + '</p></div>';
+        }).join("");
+      }
+
+      /* ---------- Riwayat ---------- */
+      var TX_LABEL = { iklan: "Iklan", checkin: "Check-in", tugas: "Tugas", referral: "Referral", kreator: "Program Kreator", tarik: "Penarikan", admin: "Penyesuaian Admin" };
+      function renderTx(){
+        var box = $("txList");
+        if (!S.myTx.length) { box.innerHTML = '<div class="empty">Belum ada transaksi. Penghasilan pertamamu akan tercatat di sini.</div>'; return; }
+        box.innerHTML = S.myTx.slice(0, 60).map(function(t){
+          var plus = (t.amount || 0) >= 0;
+          return '<div class="hist"><div><div><b>' + esc(TX_LABEL[t.type] || t.type || "Transaksi") + '</b></div>'
+            + '<div class="small muted">' + esc(t.desc || "") + '</div>'
+            + '<div class="small muted">' + esc(dateLabel(t.createdAt)) + '</div></div>'
+            + '<div class="amt ' + (plus ? "plus" : "minus") + ' money">' + (plus ? "+" : "−") + fmt(Math.abs(t.amount || 0)).slice(0) + '</div></div>';
+        }).join("");
+      }
+
+      /* ---------- Admin ---------- */
+      $("btnPin").addEventListener("click", function(){
+        if (!isOwner()) { toast("Panel ini hanya untuk pemilik.", true); return; }
+        var pin = $("pinInput").value;
+        if (pin === (S.settings.adminPin || DEFAULT_SETTINGS.adminPin)) {
+          S.adminUnlocked = true;
+          $("adminGate").style.display = "none";
+          $("adminPanel").style.display = "block";
+          fillSettingsForm(); renderAdminStats(); renderAdminWithdrawals(); renderAdminTasks(); renderAdminCreators(); renderAdminUsers();
+          toast("Selamat datang, Admin.");
+        } else toast("PIN salah.", true);
+      });
+      function fillSettingsForm(){
+        if (!S.adminUnlocked) return;
+        var st = S.settings;
+        $("setAdInter").value = st.adRewardInterstitial;
+        $("setAdPopup").value = st.adRewardPopup;
+        $("setAdInapp").value = st.adRewardInapp;
+        $("setCheckin").value = st.checkinBase;
+        $("setRefBonus").value = st.refJoinBonus;
+        $("setRefPct").value = st.refCommissionPct;
+        $("setPrizeName").value = st.monthlyPrizeName || "";
+        $("setPrizeUsd").value = st.monthlyPrizeUsd || 0;
+        $("setPrizeScope").value = st.monthlyPrizeScope || "top1";
+        $("setAdLimit").value = st.dailyAdLimit;
+        $("setMinWd").value = st.minWithdraw;
+        $("setMethods").value = (st.payMethods || []).join("\n");
+        $("setTagId").value = st.monetagTagId || "";
+        $("setZoneId").value = st.monetagZoneId || "";
+        $("setSmartlink").value = st.smartlink || "";
+        $("setAdsterra").value = st.adsterraLink || "";
+      }
+      $("btnSaveSettings").addEventListener("click", function(){
+        var methods = $("setMethods").value.split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+        var data = {
+          adRewardInterstitial: parseFloat($("setAdInter").value) || 0,
+          adRewardPopup: parseFloat($("setAdPopup").value) || 0,
+          adRewardInapp: parseFloat($("setAdInapp").value) || 0,
+          checkinBase: parseFloat($("setCheckin").value) || 0,
+          refJoinBonus: parseFloat($("setRefBonus").value) || 0,
+          refCommissionPct: parseFloat($("setRefPct").value) || 0,
+          monthlyPrizeName: $("setPrizeName").value.trim() || "Giveaway Bulanan",
+          monthlyPrizeUsd: parseFloat($("setPrizeUsd").value) || 0,
+          monthlyPrizeScope: $("setPrizeScope").value === "top3" ? "top3" : "top1",
+          dailyAdLimit: parseInt($("setAdLimit").value, 10) || 0,
+          minWithdraw: parseFloat($("setMinWd").value) || 0,
+          payMethods: methods.length ? methods : DEFAULT_SETTINGS.payMethods,
+          monetagTagId: $("setTagId").value.trim(),
+          monetagZoneId: $("setZoneId").value.trim(),
+          smartlink: $("setSmartlink").value.trim(),
+          adsterraLink: $("setAdsterra").value.trim()
+        };
+        var newPin = $("setPin").value.trim();
+        if (newPin) data.adminPin = newPin;
+        db.collection("settings").doc("main").set(data, { merge: true }).then(function(){
+          $("setPin").value = "";
+          S.monetagLoadedFor = ""; loadMonetag();
+          toast("Pengaturan tersimpan.");
+        }).catch(function(e){ toast("Gagal menyimpan: " + (e.message||e), true); });
+      });
+
+      function renderAdminStats(){
+        var tgIds = {};
+        var circ = 0;
+        S.allUsers.forEach(function(u){ if (u.tgId) tgIds[String(u.tgId)] = true; circ += Number(u.balance) || 0; });
+        var pending = S.allWithdrawals.filter(function(w){ return w.status === "Menunggu"; }).length;
+        var paid = S.allWithdrawals.filter(function(w){ return w.status === "Disetujui"; })
+          .reduce(function(s, w){ return s + (Number(w.amount) || 0); }, 0);
+        $("stUsers").textContent = Object.keys(tgIds).length;
+        $("stPending").textContent = pending;
+        $("stCirculating").textContent = fmt(circ);
+        $("stPaid").textContent = fmt(paid);
+      }
+
+      function renderAdminWithdrawals(){
+        var box = $("adminWithdrawals");
+        var list = S.allWithdrawals.filter(function(w){ return w.status === "Menunggu"; });
+        var done = S.allWithdrawals.filter(function(w){ return w.status !== "Menunggu"; }).slice(0, 10);
+        if (!S.allWithdrawals.length) { box.innerHTML = '<div class="empty">Belum ada permintaan penarikan.</div>'; return; }
+        var html = list.length ? list.map(function(w){
+          return '<div class="task"><div style="display:flex;justify-content:space-between;gap:8px"><b class="money">' + fmt(w.amount) + '</b>' + statusPill(w.status) + '</div>'
+            + '<p class="small muted">' + esc(w.firstName || "") + (w.username ? " (@" + esc(w.username) + ")" : "") + ' · ' + esc(w.method) + '<br>Tujuan: ' + esc(w.account) + '<br>' + esc(dateLabel(w.createdAt)) + '</p>'
+            + '<div class="row"><button class="btn sm green" data-wok="' + w.id + '">Setujui (sudah dibayar)</button><button class="btn sm red" data-wno="' + w.id + '">Tolak + kembalikan saldo</button></div></div>';
+        }).join("") : '<div class="empty">Tidak ada penarikan yang menunggu.</div>';
+        if (done.length) html += '<p class="small muted" style="margin-top:12px"><b>Terbaru selesai:</b></p>' + done.map(function(w){
+          return '<div class="hist"><div class="small">' + esc(w.firstName || "") + ' · ' + esc(w.method) + '<br><span class="muted">' + esc(dateLabel(w.createdAt)) + '</span></div><div style="text-align:right"><div class="money small"><b>' + fmt(w.amount) + '</b></div>' + statusPill(w.status) + '</div></div>';
+        }).join("");
+        box.innerHTML = html;
+        box.querySelectorAll("[data-wok]").forEach(function(b){ b.addEventListener("click", function(){ decideWithdrawal(b.getAttribute("data-wok"), true); }); });
+        box.querySelectorAll("[data-wno]").forEach(function(b){ b.addEventListener("click", function(){ decideWithdrawal(b.getAttribute("data-wno"), false); }); });
+      }
+      function decideWithdrawal(id, approve){
+        var w = S.allWithdrawals.filter(function(x){ return x.id === id; })[0];
+        if (!w || w.status !== "Menunggu") return;
+        var wRef = db.collection("withdrawals").doc(id);
+        if (approve) {
+          wRef.update({ status: "Disetujui" }).then(function(){ toast("Penarikan disetujui."); })
+            .catch(function(e){ toast("Gagal: " + (e.message||e), true); });
+        } else {
+          wRef.update({ status: "Ditolak" }).then(function(){
+            return db.collection("users").doc(w.userDocId).update({ balance: firebase.firestore.FieldValue.increment(Number(w.amount) || 0) });
+          }).then(function(){
+            return logTx(w.userDocId, w.tgId, "tarik", Number(w.amount) || 0, "Penarikan ditolak — saldo kembali");
+          }).then(function(){ toast("Ditolak. Saldo pengguna dikembalikan penuh."); })
+            .catch(function(e){ toast("Gagal: " + (e.message||e), true); });
+        }
+      }
+
+      /* ---------- Pemenang giveaway bulanan (admin) ---------- */
+      function renderMonthlyWinners(){
+        var box = $("adminWinners");
+        if (!box) return;
+        var st = S.settings;
+        var n = st.monthlyPrizeScope === "top3" ? 3 : 1;
+        var rows = monthlyRows().slice(0, n);
+        var prize = Number(st.monthlyPrizeUsd) || 0;
+        var mk = monthKey();
+        var html = '<p class="small">Bulan berjalan: <b>' + esc(monthLabel()) + '</b> \u00b7 Pemenang: <b>' + (n === 3 ? "Top 3" : "Juara 1") + '</b> \u00b7 Hadiah per pemenang: <b class="money">' + fmt(prize) + '</b></p>';
+        if (!rows.length) { box.innerHTML = html + '<div class="empty">Belum ada yang menonton iklan bulan ini.</div>'; return; }
+        html += rows.map(function(u, i){
+          var name = (u.firstName || "Pengguna") + (u.username ? " (@" + u.username + ")" : "") + (u.tgId ? " \u00b7 TG " + u.tgId : "");
+          return '<div class="urow"><div class="grow"><b>#' + (i + 1) + ' ' + esc(name) + '</b>'
+            + '<div class="small muted">' + adsThisMonth(u) + ' iklan bulan ini</div></div>'
+            + '<span class="pill wait">' + fmt(prize) + '</span></div>';
+        }).join("");
+        html += '<div id="winnerPaidBox" style="margin-top:10px"></div>';
+        box.innerHTML = html;
+        db.collection("monthlyWinners").doc(mk).get().then(function(snap){
+          var paidBox = $("winnerPaidBox");
+          if (!paidBox) return;
+          if (snap.exists && snap.data().paid) {
+            paidBox.innerHTML = '<p class="small green"><b>Sudah dibayar \u2713</b>' + (snap.data().paidAt ? ' \u00b7 ' + esc(dateLabel(snap.data().paidAt)) : '') + '</p>';
+            return;
+          }
+          paidBox.innerHTML = '<button class="btn block" id="btnMarkWinnersPaid">Tandai pemenang bulan ini sudah dibayar</button>';
+          $("btnMarkWinnersPaid").addEventListener("click", function(){
+            var winners = rows.map(function(u, i){
+              return { rank: i + 1, tgId: u.tgId || null, firstName: u.firstName || "", username: u.username || "", adsMonth: adsThisMonth(u), prizeUsd: prize };
+            });
+            db.collection("monthlyWinners").doc(mk).set({
+              monthKey: mk, monthLabel: monthLabel(), winners: winners,
+              paid: true, paidAt: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(function(){ toast("Pemenang bulan ini ditandai sudah dibayar."); renderMonthlyWinners(); })
+              .catch(function(e){ toast("Gagal: " + (e.message||e), true); });
+          });
+        }).catch(function(){});
+      }
+
+      function renderAdminTasks(){
+        var box = $("adminTasks");
+        if (!S.tasks.length) { box.innerHTML = '<div class="empty">Belum ada tugas.</div>'; return; }
+        box.innerHTML = S.tasks.map(function(t){
+          return '<div class="urow"><div class="grow"><b>' + esc(t.title) + '</b><div class="small muted">+' + fmt(t.reward) + ' · ' + esc(t.url) + '</div></div>'
+            + '<button class="btn sm red" data-deltask="' + t.id + '">Hapus</button></div>';
+        }).join("");
+        box.querySelectorAll("[data-deltask]").forEach(function(b){
+          b.addEventListener("click", function(){
+            db.collection("tasks").doc(b.getAttribute("data-deltask")).delete()
+              .then(function(){ toast("Tugas dihapus."); }).catch(function(e){ toast("Gagal: " + (e.message||e), true); });
+          });
+        });
+      }
+      $("btnAddTask").addEventListener("click", function(){
+        var title = $("taskTitle").value.trim(), desc = $("taskDesc").value.trim(),
+            url = $("taskUrl").value.trim(), reward = parseFloat($("taskReward").value);
+        if (!title || !url || !(reward > 0)) { toast("Isi judul, tautan, dan hadiah tugas.", true); return; }
+        db.collection("tasks").add({ title: title, desc: desc, url: url, reward: reward, createdAt: firebase.firestore.FieldValue.serverTimestamp() })
+          .then(function(){ $("taskTitle").value = ""; $("taskDesc").value = ""; $("taskUrl").value = ""; $("taskReward").value = ""; toast("Tugas ditambahkan."); })
+          .catch(function(e){ toast("Gagal: " + (e.message||e), true); });
+      });
+
+      function renderAdminCreators(){
+        var box = $("adminCreators");
+        if (!S.allCreators.length) { box.innerHTML = '<div class="empty">Belum ada pengajuan kreator.</div>'; return; }
+        box.innerHTML = S.allCreators.map(function(c){
+          var head = '<div class="task"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(c.platform) + '</b>' + statusPill(c.status) + '</div>'
+            + '<p class="small muted">' + esc(c.firstName || "") + (c.username ? " (@" + esc(c.username) + ")" : "") + ' · ' + esc(dateLabel(c.createdAt)) + '<br><a class="gold" style="word-break:break-all" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.url) + '</a></p>';
+          if (c.status === "Menunggu") {
+            return head + '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="number" step="0.01" min="0" value="0.25" id="crw-' + c.id + '" style="width:110px" />'
+              + '<button class="btn sm green" data-cok="' + c.id + '">Setujui + bayar</button><button class="btn sm red" data-cno="' + c.id + '">Tolak</button></div></div>';
+          }
+          return head + (c.status === "Disetujui" ? '<p class="small green">Dibayar ' + fmt(c.reward) + '</p>' : '') + '</div>';
+        }).join("");
+        box.querySelectorAll("[data-cok]").forEach(function(b){ b.addEventListener("click", function(){ decideCreator(b.getAttribute("data-cok"), true); }); });
+        box.querySelectorAll("[data-cno]").forEach(function(b){ b.addEventListener("click", function(){ decideCreator(b.getAttribute("data-cno"), false); }); });
+      }
+      function decideCreator(id, approve){
+        var c = S.allCreators.filter(function(x){ return x.id === id; })[0];
+        if (!c || c.status !== "Menunggu") return;
+        var cRef = db.collection("creatorSubmissions").doc(id);
+        if (!approve) {
+          cRef.update({ status: "Ditolak" }).then(function(){ toast("Pengajuan kreator ditolak."); })
+            .catch(function(e){ toast("Gagal: " + (e.message||e), true); });
+          return;
+        }
+        var reward = parseFloat(($("crw-" + id) || {}).value);
+        if (!(reward > 0)) reward = 0.25;
+        cRef.update({ status: "Disetujui", reward: reward }).then(function(){
+          return db.collection("users").doc(c.userDocId).update({
+            balance: firebase.firestore.FieldValue.increment(reward),
+            totalEarned: firebase.firestore.FieldValue.increment(reward)
+          });
+        }).then(function(){
+          return logTx(c.userDocId, c.tgId, "kreator", reward, "Program Kreator disetujui (" + c.platform + ")");
+        }).then(function(){ toast("Kreator disetujui dan dibayar " + fmt(reward) + "."); })
+          .catch(function(e){ toast("Gagal: " + (e.message||e), true); });
+      }
+
+      $("btnAnnounce").addEventListener("click", function(){
+        var text = $("annText").value.trim();
+        if (!text) { toast("Tulis isi pengumuman dulu.", true); return; }
+        db.collection("notifications").add({ text: text, createdAt: firebase.firestore.FieldValue.serverTimestamp() })
+          .then(function(){ $("annText").value = ""; toast("Pengumuman terkirim ke semua pengguna."); })
+          .catch(function(e){ toast("Gagal: " + (e.message||e), true); });
+      });
+
+      function renderAdminUsers(){
+        var box = $("adminUsers");
+        if (!S.allUsers.length) { box.innerHTML = '<div class="empty">Belum ada pengguna.</div>'; return; }
+        var list = S.allUsers.slice().sort(function(a, b){ return (b.totalEarned || 0) - (a.totalEarned || 0); });
+        box.innerHTML = list.map(function(u){
+          var name = (u.firstName || "Pengguna") + (u.username ? " (@" + u.username + ")" : "") + (u.tgId ? " · TG " + u.tgId : " · Web anonim");
+          return '<div class="urow"><div class="grow"><b>' + esc(name) + '</b>' + (u.blocked ? ' <span class="pill no">Diblokir</span>' : '')
+            + '<div class="small muted">Saldo <span class="money">' + fmt(u.balance) + '</span> · Total <span class="money">' + fmt(u.totalEarned) + '</span></div></div>'
+            + '<input type="number" step="0.0001" min="0" value="' + (Number(u.balance) || 0) + '" id="bal-' + esc(u.docId) + '" />'
+            + '<button class="btn sm" data-setbal="' + esc(u.docId) + '">Atur Saldo</button>'
+            + '<button class="btn sm ' + (u.blocked ? "green" : "red") + '" data-block="' + esc(u.docId) + '">' + (u.blocked ? "Buka Blokir" : "Blokir") + '</button></div>';
+        }).join("");
+        box.querySelectorAll("[data-setbal]").forEach(function(b){
+          b.addEventListener("click", function(){
+            var id = b.getAttribute("data-setbal");
+            var val = parseFloat(($("bal-" + id) || {}).value);
+            if (isNaN(val) || val < 0) { toast("Saldo tidak valid.", true); return; }
+            db.collection("users").doc(id).update({ balance: val }).then(function(){
+              var u = S.allUsers.filter(function(x){ return x.docId === id; })[0];
+              logTx(id, u ? u.tgId : null, "admin", 0, "Saldo diatur admin menjadi " + fmt(val));
+              toast("Saldo diatur menjadi " + fmt(val) + ".");
+            }).catch(function(e){ toast("Gagal: " + (e.message||e), true); });
+          });
+        });
+        box.querySelectorAll("[data-block]").forEach(function(b){
+          b.addEventListener("click", function(){
+            var id = b.getAttribute("data-block");
+            var u = S.allUsers.filter(function(x){ return x.docId === id; })[0];
+            db.collection("users").doc(id).update({ blocked: !(u && u.blocked) })
+              .then(function(){ toast(u && u.blocked ? "Blokir dibuka." : "Pengguna diblokir."); })
+              .catch(function(e){ toast("Gagal: " + (e.message||e), true); });
+          });
+        });
+      }
+
+      start();
+    })();
+    </script>
+  </body>
+</html>
